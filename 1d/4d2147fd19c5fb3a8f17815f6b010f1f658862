@@ -1,0 +1,33 @@
+.claude-plugin/marketplace.json
+  s_bc85724adbd064::t_50081e3e8deaf5 1-16
+.claude-plugin/plugin.json
+  s_bc85724adbd064::t_04731addc3f780 1-18
+.github/workflows/sync-skill.yml
+  s_bc85724adbd064::t_e351070130f5b9 1-43
+.mcp.json
+  s_bc85724adbd064::t_c98b75c8c6c4a1 1-8
+LICENSE
+  s_bc85724adbd064::t_c5a84d71999482 1-661
+README.md
+  s_bc85724adbd064::t_e9a9d856fe969d 1-37
+skills/gridfinity-layout-tool/SKILL.md
+  s_bc85724adbd064::t_5c58f1f4027e7f 1-54
+skills/gridfinity-layout-tool/references/tools.md
+  s_bc85724adbd064::t_baff5228d50249 1-150
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1d4d2147fd19c5fb3a8f17815f6b010f1f658862",
+  "prompts": {},
+  "sessions": {
+    "s_bc85724adbd064": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5a3f0472-f903-4eee-872a-0b97da9d6ff5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Andy Aragon <hi@andymai.com>"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gridfinity": {
+      "type": "http",
+      "url": "https://gridfinitylayouttool.com/api/mcp"
+    }
+  }
+}

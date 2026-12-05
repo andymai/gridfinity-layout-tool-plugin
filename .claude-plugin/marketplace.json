@@ -1,0 +1,16 @@
+{
+  "name": "gridfinity-layout-tool",
+  "description": "The Gridfinity Layout Tool plugin for Claude Code.",
+  "owner": {
+    "name": "Andy Aragon"
+  },
+  "plugins": [
+    {
+      "name": "gridfinity-layout-tool",
+      "source": "./",
+      "description": "Plan Gridfinity drawer organizers from Claude: fit a drawer, place bins, design a custom bin, split a baseplate for a print bed, and estimate filament.",
+      "category": "productivity",
+      "tags": ["gridfinity", "3d-printing", "organizer", "mcp"]
+    }
+  ]
+}

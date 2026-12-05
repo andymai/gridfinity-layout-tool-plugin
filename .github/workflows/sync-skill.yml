@@ -1,0 +1,43 @@
+name: Sync the Skill
+# The Skill's source is the app's repository. This copy follows it, so that an
+# installed plugin gets each change with its next update.
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-skill
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: andymai/gridfinity-layout-tool
+          path: .source
+          sparse-checkout: skills/gridfinity-layout-tool
+          sparse-checkout-cone-mode: false
+      - name: Copy the Skill and commit a change
+        run: |
+          set -euo pipefail
+          test -f .source/skills/gridfinity-layout-tool/SKILL.md
+          source_sha=$(git -C .source rev-parse --short HEAD)
+          rm -rf skills/gridfinity-layout-tool
+          cp -r .source/skills/gridfinity-layout-tool skills/gridfinity-layout-tool
+          rm -rf .source
+          git add skills
+          if git diff --cached --quiet; then
+            echo "The Skill has no change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync the Skill from gridfinity-layout-tool@${source_sha}"
+          git push
